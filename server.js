@@ -4,10 +4,12 @@ const port = 3000;
 import cors from "cors";    
 app.use(cors());      
 app.use(express.json()); 
+import dotenv from "dotenv";
+dotenv.config();
 import pool from './connect.js';  
 
 
-app.get('/api/users', async (req, res) => {
+app.get('/api/users', async (_req, res) => {
     // C'est ici que le "try/catch/pool.query" prend tout son sens
     try {
         const result = await pool.query('SELECT * FROM users');
@@ -16,6 +18,11 @@ app.get('/api/users', async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 });
+
+app.get('api/users/', (req, res) => {
+
+}) 
+
 
 
 
