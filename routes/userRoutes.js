@@ -2,10 +2,13 @@ import express from "express";
 import pool from '../connect.js';
 const router = express.Router();
 
+//get route de tout les listes d'un utilisateur par son id
 router.get('/:userId/lists', async (req, res) => {
     try{
         const {userId} = req.params;
+
         if(isNaN(userId)){
+
             return res.status(400).json({error : 'votre identifiant est incorrect'});
         }
         const result = await pool.query(

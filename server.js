@@ -1,80 +1,25 @@
 import dotenv from "dotenv";
 dotenv.config();
+import cors from "cors";
+
+import userRoutes from './routes/userRoutes.js';
+import listRoutes from './routes/listRoutes.js';
+import animeRoutes from './routes/animeRoutes.js';
+
 import express from "express";
 const app = express();
-const port = 3000;
-import cors from "cors";    
+const port = 3003;
+    
 app.use(cors());      
 app.use(express.json()); 
 
-import pool from './connect.js';  
 
 
-app.get('/api/users', async (_req, res) => {
-    // C'est ici que le "try/catch/pool.query" prend tout son sens
-    try {
-        const result = await pool.query('SELECT * FROM users');
-        res.json(result.rows);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-});
+app.use('/api/users', userRoutes);
+app.use('/api/lists', listRoutes);
+app.use('/api/animes', animeRoutes);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// import pool from './connect.js';  
 
 
 
@@ -82,5 +27,5 @@ app.get('/api/users', async (_req, res) => {
 
 
 app.listen(port, () => {
-    console.log(`server lancer localhost:3000 ${port}`)
-})
+    console.log(`✅ Serveur lancé sur http://localhost:${port}`);
+});
